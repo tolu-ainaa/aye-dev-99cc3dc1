@@ -21,11 +21,11 @@ const Footer = () => {
 
           {/* Contact email */}
           <a
-            href="mailto:hello@aye-dev.com"
+            href="mailto:hello@ayedev.dev"
             className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
           >
             <Mail className="h-4 w-4" />
-            <span>hello@aye-dev.com</span>
+            <span>hello@ayedev.dev</span>
           </a>
 
           {/* Social links */}

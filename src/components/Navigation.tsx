@@ -59,7 +59,7 @@ const Navigation = () => {
             <button
               key={link.href}
               onClick={() => scrollToSection(link.href)}
-              className="nav-link"
+              className={`nav-link ${isScrolled ? "" : "text-white/70 hover:text-white"}`}
             >
               {link.label}
             </button>
@@ -75,9 +75,14 @@ const Navigation = () => {
 
         {/* Mobile Menu Button */}
         <button
-          className="flex h-10 w-10 items-center justify-center rounded-xl text-foreground transition-colors hover:bg-muted md:hidden"
+          className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors md:hidden ${
+            isScrolled
+              ? "text-foreground hover:bg-muted"
+              : "text-white hover:bg-white/10"
+          }`}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>

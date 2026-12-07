@@ -28,7 +28,7 @@ const trustPoints = [
   },
 ];
 
-const WhyGrapul = () => {
+const WhyAyeDev = () => {
   return (
     <section className="section-padding bg-foreground text-background">
       <div className="container-narrow">
@@ -73,4 +73,4 @@ const WhyGrapul = () => {
   );
 };
 
-export default WhyGrapul;
+export default WhyAyeDev;

@@ -2,14 +2,14 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-import beforeMedical from "@/assets/before-medical.png";
-import afterMedical from "@/assets/after-medical.png";
-import beforeRestaurant from "@/assets/before-restaurant.jpg";
-import afterRestaurant from "@/assets/after-restaurant.jpg";
-import beforeConsultancy from "@/assets/before-consultancy.jpg";
-import afterConsultancy from "@/assets/after-consultancy.jpg";
-import beforeFitness from "@/assets/before-fitness.jpg";
-import afterFitness from "@/assets/after-fitness.jpg";
+import beforeMedical from "@/assets/before-medical.webp";
+import afterMedical from "@/assets/after-medical.webp";
+import beforeRestaurant from "@/assets/before-restaurant.webp";
+import afterRestaurant from "@/assets/after-restaurant.webp";
+import beforeConsultancy from "@/assets/before-consultancy.webp";
+import afterConsultancy from "@/assets/after-consultancy.webp";
+import beforeFitness from "@/assets/before-fitness.webp";
+import afterFitness from "@/assets/after-fitness.webp";
 
 const projects = [
   {
@@ -72,8 +72,11 @@ const ProjectCard = ({
       className="project-card group overflow-hidden rounded-3xl bg-card"
     >
       {/* Before/After Images */}
-      <div
-        className="relative aspect-[4/3] cursor-pointer overflow-hidden bg-muted"
+      <button
+        type="button"
+        aria-pressed={showAfter}
+        aria-label={`Show ${project.title} ${showAfter ? "before" : "after"} redesign`}
+        className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
         onClick={() => setShowAfter(!showAfter)}
         onMouseEnter={() => setShowAfter(true)}
         onMouseLeave={() => setShowAfter(false)}
@@ -82,12 +85,20 @@ const ProjectCard = ({
         <img
           src={project.before}
           alt={`${project.title} before redesign`}
+          loading="lazy"
+          decoding="async"
+          width={1200}
+          height={920}
           className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${showAfter ? "opacity-0" : "opacity-100"}`}
         />
         {/* After Image */}
         <img
           src={project.after}
           alt={`${project.title} after redesign`}
+          loading="lazy"
+          decoding="async"
+          width={1200}
+          height={920}
           className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${showAfter ? "opacity-100" : "opacity-0"}`}
         />
         {/* Labels */}
@@ -105,7 +116,7 @@ const ProjectCard = ({
           <span className="hidden md:inline">Hover to reveal</span>
           <ArrowUpRight className="h-3 w-3" />
         </div>
-      </div>
+      </button>
 
       {/* Content */}
       <div className="p-6">
@@ -144,7 +155,7 @@ const Projects = () => {
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
             See how we transform outdated websites into modern, high-converting
-            experiences. Hover over each project to see the before and after.
+            experiences. Hover over or tap each project to see the before and after.
           </p>
         </motion.div>
 

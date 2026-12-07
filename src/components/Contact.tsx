@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Send, CheckCircle } from "lucide-react";
+import { Send, CheckCircle, Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 const Contact = () => {
@@ -17,18 +17,56 @@ const Contact = () => {
   const SHEETS_WEBHOOK_URL =
     "https://script.google.com/macros/s/AKfycbxS4lytGQ8Q7T-Vj4O-dhNFCbw-xQCCGXQUD8qKGUbn6ZSQiljlI1bok0_VkVWvZJOsLQ/exec";
 
+  const normaliseUrl = (value: string) => {
+    const trimmed = value.trim();
+    if (!trimmed) return "";
+    return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  };
+
+  const isValidUrl = (value: string) => {
+    try {
+      const url = new URL(value);
+      return url.hostname.includes(".");
+    } catch {
+      return false;
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      website: normaliseUrl(formData.website),
+      message: formData.message.trim(),
+    };
+
+    if (!payload.name || !payload.email || !isValidUrl(payload.website)) {
+      toast({
+        title: "Please check your details",
+        description: !isValidUrl(payload.website)
+          ? "That website address doesn't look right. Try something like yourbusiness.com."
+          : "Your name and email are required.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
 
     try {
+      // The Apps Script endpoint doesn't send CORS headers, so the response is
+      // opaque: we can detect network failures and timeouts, not script errors.
       await fetch(SHEETS_WEBHOOK_URL, {
         method: "POST",
-          mode: "no-cors",
-        body: JSON.stringify(formData),
+        mode: "no-cors",
+        body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
-      // With no-cors, we assume success after the request completes
       setIsSubmitted(true);
       toast({
         title: "Message sent!",
@@ -38,10 +76,12 @@ const Contact = () => {
       console.error("Form submission failed:", err);
       toast({
         title: "Something went wrong",
-        description: "Please try again or email us directly.",
+        description:
+          "Please try again, or email us directly at hello@ayedev.dev.",
         variant: "destructive",
       });
     } finally {
+      clearTimeout(timeout);
       setIsSubmitting(false);
     }
   };
@@ -73,7 +113,7 @@ const Contact = () => {
             </h2>
             <p className="text-lg text-muted-foreground">
               We've received your message and will send you a redesign concept
-              for your website within the next few days.
+              for your website within 48 hours.
             </p>
           </motion.div>
         </div>
@@ -156,14 +196,16 @@ const Contact = () => {
                 Website URL
               </label>
               <input
-                type="url"
+                type="text"
+                inputMode="url"
+                autoComplete="url"
                 id="website"
                 name="website"
                 value={formData.website}
                 onChange={handleChange}
                 required
                 className="form-input"
-                placeholder="https://yourwebsite.com"
+                placeholder="yourwebsite.com"
               />
             </div>
 
@@ -194,7 +236,7 @@ const Contact = () => {
             >
               {isSubmitting ? (
                 <>
-                  <span className="animate-spin">⏳</span>
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   Sending...
                 </>
               ) : (

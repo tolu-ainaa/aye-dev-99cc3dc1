@@ -5,16 +5,16 @@ const steps = [
   {
     number: "01",
     icon: Search,
-    title: "We find websites that look outdated",
+    title: "Send us your website",
     description:
-      "Our team identifies businesses with websites that could benefit from a modern refresh. We look for opportunities where a redesign could significantly improve user experience and conversions.",
+      "Share your current site using the form below and tell us a little about your business. We'll review it and spot where a modern redesign could improve user experience and conversions.",
   },
   {
     number: "02",
     icon: Paintbrush,
     title: "We redesign the homepage for free as a preview",
     description:
-      "We create a complete homepage redesign mockup at no cost. This gives you a clear vision of what your new website could look like, with no strings attached.",
+      "Within 48 hours, we create a complete homepage redesign mockup at no cost. This gives you a clear vision of what your new website could look like, with no strings attached.",
   },
   {
     number: "03",
